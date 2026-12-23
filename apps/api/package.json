@@ -20,7 +20,7 @@
     "@wordwright/core": "workspace:*",
     "@wordwright/prompts": "workspace:*",
     "fast-xml-parser": "^5.12.1",
-    "hono": "^4.13.19",
+    "hono": "^4.13.26",
     "jose": "^6.2.18",
     "nodemailer": "^10.6.1",
     "sharp": "^0.35.5",
