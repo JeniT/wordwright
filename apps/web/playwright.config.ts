@@ -131,7 +131,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: `pnpm exec vite --port ${webPort} --strictPort`,
+      command: `pnpm exec vite --port ${webPort} --strictPort --bypass-lock`,
       env: { API_URL: `http://localhost:${apiPort}` },
       url: `http://localhost:${webPort}`,
       reuseExistingServer: false,
@@ -156,7 +156,7 @@ export default defineConfig({
             reuseExistingServer: false,
           },
           {
-            command: `pnpm exec vite --port ${approvalWebPort} --strictPort`,
+            command: `pnpm exec vite --port ${approvalWebPort} --strictPort --bypass-lock`,
             env: { API_URL: `http://localhost:${approvalApiPort}` },
             url: `http://localhost:${approvalWebPort}`,
             reuseExistingServer: false,
@@ -183,7 +183,7 @@ export default defineConfig({
           },
           {
             // Built into its own folder, so a dev build in dist/ is left alone.
-            command: `pnpm exec vite build --outDir .e2e-data/csp-dist --emptyOutDir && pnpm exec vite preview --outDir .e2e-data/csp-dist --port ${cspWebPort} --strictPort`,
+            command: `pnpm exec vite build --outDir .e2e-data/csp-dist --emptyOutDir --bypass-lock && pnpm exec vite preview --outDir .e2e-data/csp-dist --port ${cspWebPort} --strictPort --bypass-lock`,
             env: { API_URL: `http://localhost:${cspApiPort}` },
             url: `http://localhost:${cspWebPort}`,
             reuseExistingServer: false,

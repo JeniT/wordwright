@@ -38,7 +38,16 @@ async function main() {
   const children = [
     run(['--filter', '@wordwright/api', 'dev'], env.api),
     run(
-      ['--filter', '@wordwright/web', 'exec', 'vite', '--port', String(webPort), '--strictPort'],
+      [
+        '--filter',
+        '@wordwright/web',
+        'exec',
+        'vite',
+        '--port',
+        String(webPort),
+        '--strictPort',
+        '--bypass-lock',
+      ],
       env.web,
     ),
   ]
