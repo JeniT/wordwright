@@ -7,7 +7,7 @@ what terms.
 
 | What    | Version                            | Where it is pinned                                                                                 |
 | ------- | ---------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Node    | 26.13.1 (the 26 line, Active LTS)  | `.nvmrc` (CI) and `FROM node:26.13.1-slim` twice in `Dockerfile` (the api image)                   |
+| Node    | 26.15.1 (the 26 line, Active LTS)  | `.nvmrc` (CI) and `FROM node:26.15.1-slim` twice in `Dockerfile` (the api image)                   |
 | pnpm    | 12.10.1                            | `packageManager` in `package.json`; CI (`pnpm/action-setup`) and the Dockerfile (Corepack) read it |
 | Caddy   | the 2 line (`caddy:2-alpine`)      | `Dockerfile`, `web` target; serves static files only                                               |
 | Package | exact versions in `pnpm-lock.yaml` | `pnpm install --frozen-lockfile` everywhere, so a build never picks a newer release                |
@@ -36,8 +36,12 @@ Reviewed 2026-10-25. Each one earns its place; the ones with a heavier footprint
 Everything else in `devDependencies` is build, test or lint tooling and does not reach the images. `mailparser` and
 `smtp-server` are test helpers for the email tests.
 
-Not taken up on purpose: the major upgrades `typescript` 7, `msw` 3 and `@anthropic-ai/sdk` 1. Each needs its own
-issue, because each can change behaviour.
+Not taken up on purpose: the major upgrade `typescript` 7. It needs its own issue, because it can change behaviour.
+
+`jsdom` is held at 31.0.x (`~31.0.1` in `apps/web/package.json`), because with 31.3.0 two sets of web tests fail: Vitest 5.1.2
+cannot read the bytes of its `Blob` (the picture uploads), and its `setPointerCapture` now refuses the pointer events the
+`HoldButton` tests make up. Dependabot will offer the newer version again; take it once a stable Vitest can read those
+`Blob`s, and stub `setPointerCapture` in `HoldButton.test.ts` in the same change.
 
 ## Vulnerabilities
 
